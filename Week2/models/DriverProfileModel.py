@@ -6,7 +6,6 @@ from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class LicenseUsed(Enum):
-    model_config = ConfigDict(extra='forbid')
     Cdl = "cdl"
     NonCdl = "non_cdl"
     NoDriving = "no_driving"
@@ -14,7 +13,6 @@ class LicenseUsed(Enum):
 
 
 class HistoricalEntryType(Enum):
-    model_config = ConfigDict(extra='forbid')
     School = "school"
     Employment = "employment"
     SelfEmployed = "self_employed"

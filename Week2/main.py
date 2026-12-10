@@ -33,7 +33,7 @@ def main():
                     }
                 }
             )
-    print(response)
+    print(response.choices[0].message.content)
     
 
 
