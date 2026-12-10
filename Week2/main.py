@@ -19,27 +19,21 @@ def main():
     groq_provider = GroqProvider()
 
     ai_reply = ""
-    stream = groq_provider._client.chat.completions.create(
+    response = groq_provider._client.chat.completions.create(
                 model=groq_provider._model,
-                max_completion_tokens=1024,
                 messages=conversation_history,
-                stream=True,
+                stream=False,
                 temperature=0.0,
                 response_format={
                     "type": "json_schema",
                     "json_schema": {
                         "name": "driver_profile_schema",
-                        "strict": True,  # Enforces guaranteed schema compliance
+                        "strict": True, 
                         "schema": DriverProfile.model_json_schema()
                     }
                 }
             )
-    for chunk in stream:
-                output = chunk.choices[0].delta.content
-                if output:
-                    ai_reply += output
-                    print(output, end="", flush=True)
-    print()
+    print(response)
     
 
 

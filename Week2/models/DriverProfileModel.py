@@ -2,10 +2,11 @@ from datetime import date
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, model_validator, ConfigDict
 
 
 class LicenseUsed(Enum):
+    model_config = ConfigDict(extra='forbid')
     Cdl = "cdl"
     NonCdl = "non_cdl"
     NoDriving = "no_driving"
@@ -13,6 +14,7 @@ class LicenseUsed(Enum):
 
 
 class HistoricalEntryType(Enum):
+    model_config = ConfigDict(extra='forbid')
     School = "school"
     Employment = "employment"
     SelfEmployed = "self_employed"
@@ -21,9 +23,10 @@ class HistoricalEntryType(Enum):
 
 
 class YearMonth(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     year: int = Field(..., ge=1950, le=2100, description="Four-digit year, e.g. 2021")
     month: Optional[int] = Field(..., ge=1, le=12, description="Month number 1-12; null if the source gives only the year or a season")
-
+    
     @model_validator(mode="after")
     def not_in_future(self):
         today = date.today()
@@ -33,6 +36,7 @@ class YearMonth(BaseModel):
 
 
 class HistoricalEntry(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     type: HistoricalEntryType = Field(
         ...,
         description=(
@@ -75,5 +79,6 @@ class HistoricalEntry(BaseModel):
 
 
 class DriverProfile(BaseModel):
+    model_config = ConfigDict(extra='forbid')
     name: str = Field(..., description="Applicant's full name, as written")
     history: list[HistoricalEntry] = Field(..., description="Every employment, self-employment, school, military or other entry in the source, in the order given")
