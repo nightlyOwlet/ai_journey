@@ -1,5 +1,6 @@
 from models.DriverProfileModel import DriverProfile
 from pathlib import Path
+import json
 from Helper.LLM_Providers.GroqProvider import GroqProvider
 
 
@@ -33,7 +34,8 @@ def main():
                     }
                 }
             )
-    print(response.choices[0].message.content)
+    json_response = str(response.choices[0].message.content)
+    validated_driver_obj = DriverProfile.model_validate_json(json_response)  # Validate the response against the DriverProfile model
     
 
 
