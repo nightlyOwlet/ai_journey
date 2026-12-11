@@ -35,7 +35,7 @@ def main():
                 }
             )
     json_response = str(response.choices[0].message.content)
-
+    
     try:
         validated_driver_obj = DriverProfile.model_validate_json(json_response)  
         print ("Validated DriverProfile object:", validated_driver_obj)
