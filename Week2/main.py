@@ -9,12 +9,12 @@ BASE_DIR = Path(__file__).parent
 
 def main():
 
-    content = (BASE_DIR / "system_prompt.txt").read_text(encoding="utf-8")
+    system_prompt = (BASE_DIR / "system_prompt.txt").read_text(encoding="utf-8")
     labeling_instructions = (BASE_DIR / "synthetic_inputs/Labeling_Rules.md").read_text(encoding="utf-8")
     file_1_input = (BASE_DIR / "synthetic_inputs/01_clean_baseline.txt").read_text(encoding="utf-8")
 
     conversation_history = []
-    conversation_history.append({"role": "system", "content": content + labeling_instructions})
+    conversation_history.append({"role": "system", "content": system_prompt + '\n'+ labeling_instructions})
     conversation_history.append({"role": "user", "content": file_1_input})
     
     groq_provider = GroqProvider()
@@ -36,7 +36,8 @@ def main():
             )
     json_response = str(response.choices[0].message.content)
     validated_driver_obj = DriverProfile.model_validate_json(json_response)  # Validate the response against the DriverProfile model
-    
+
+    print ("Validated DriverProfile object:", validated_driver_obj)
 
 
 # This starts the script
