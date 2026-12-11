@@ -1,6 +1,6 @@
 from models.DriverProfileModel import DriverProfile
 from pathlib import Path
-import json
+from pydantic import ValidationError
 from Helper.LLM_Providers.GroqProvider import GroqProvider
 
 
@@ -35,10 +35,15 @@ def main():
                 }
             )
     json_response = str(response.choices[0].message.content)
-    validated_driver_obj = DriverProfile.model_validate_json(json_response)  # Validate the response against the DriverProfile model
 
-    print ("Validated DriverProfile object:", validated_driver_obj)
+    try:
+        validated_driver_obj = DriverProfile.model_validate_json(json_response)  
+        print ("Validated DriverProfile object:", validated_driver_obj)
 
+    except ValidationError as e:
+        print("Validation errors:", e.errors())
+        
+    
 
 # This starts the script
 if __name__ == "__main__":
